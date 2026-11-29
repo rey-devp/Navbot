@@ -1,0 +1,757 @@
+/* Navbot UI — Neo-Brutalism + shadcn/ui style (Batch UI).
+   Design tokens are the public customization API. Override on `.navbot` or host root.
+   Visual: thick black border, large solid offset shadow, high contrast, small radius,
+   bold typography, pressed button effect, no heavy blur / soft shadow. */
+:root {
+  --navbot-background: #fffdf5;
+  --navbot-foreground: #111111;
+  --navbot-primary: #ffde59;
+  --navbot-secondary: #ff90e8;
+  --navbot-muted: #f4f1ea;
+  --navbot-surface: #fffdf5;
+  --navbot-foreground-muted: #5c5b54;
+  --navbot-border-color: #111111;
+  --navbot-cta: #c83e26;
+  --navbot-success: #8df5b1;
+  --navbot-warning: #ffb86b;
+  --navbot-danger: #ff6b6b;
+  --navbot-focus: #2563eb;
+  --navbot-border: 3px;
+  /* Alias: host dapat override --navbot-border ATAU --navbot-border-width langsung. */
+  --navbot-border-width: var(--navbot-border, 3px);
+  --navbot-shadow-x: 5px;
+  --navbot-shadow-y: 5px;
+  --navbot-shadow-color: #111111;
+  --navbot-radius: 4px;
+  --navbot-spacing: 0.5rem;
+  --navbot-z-index: 1000;
+  --navbot-font-family: inherit;
+  --navbot-font-size: 1rem;
+  --navbot-font-weight: 700;
+  --navbot-line-height: 1.4;
+}
+
+/* Warm dark variant — earthy colors with tactile, low-glare surfaces. */
+.navbot--theme-dark,
+.navbot[data-navbot-theme="dark"] {
+  --navbot-background: #11120e;
+  --navbot-foreground: #f2f0e6;
+  --navbot-primary: #c9e28c;
+  --navbot-secondary: #e7ddf8;
+  --navbot-muted: #22251c;
+  --navbot-surface: #22251c;
+  --navbot-foreground-muted: #a3a398;
+  --navbot-border-color: #454a39;
+  --navbot-cta: #c83e26;
+  --navbot-shadow-color: #090a07;
+  --navbot-radius: 8px;
+}
+
+/* --- Foundation tokens applied --- */
+.navbot,
+.navbot *,
+.navbot *::before,
+.navbot *::after {
+  box-sizing: border-box;
+}
+
+.navbot {
+  display: inline-block;
+  position: relative;
+  z-index: var(--navbot-z-index);
+  font-family: var(--navbot-font-family);
+  font-size: var(--navbot-font-size);
+  font-weight: var(--navbot-font-weight);
+  line-height: var(--navbot-line-height);
+  color: var(--navbot-foreground);
+  background: transparent;
+}
+
+.navbot__trigger {
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+}
+
+.navbot__trigger:focus-visible {
+  outline: 2px solid var(--navbot-focus);
+  outline-offset: 2px;
+}
+
+.navbot__trigger:hover {
+  filter: brightness(0.95);
+}
+
+.navbot__trigger:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--navbot-shadow-color);
+}
+
+/* Batch 1 inline panel (kept) */
+.navbot__panel {
+  margin-top: calc(var(--navbot-spacing) + var(--navbot-shadow-y));
+  padding: var(--navbot-spacing);
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-surface);
+  min-width: 14rem;
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+}
+
+.navbot__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Stable hook for NavbotNavigationTree (host override target). */
+.navbot-navigation-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbot__list .navbot__list {
+  padding-left: 1rem;
+}
+
+.navbot__item-wrapper,
+.navbot__group {
+  margin: calc(var(--navbot-spacing) * 0.25) 0;
+}
+
+.navbot__item,
+.navbot__group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--navbot-radius);
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: var(--navbot-border-width) solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.navbot__item:hover,
+.navbot__group-toggle:hover {
+  background: var(--navbot-muted);
+  border-color: var(--navbot-border-color);
+}
+
+.navbot__item:active,
+.navbot__group-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--navbot-shadow-color);
+}
+
+.navbot__item--active,
+.navbot__item-wrapper--active .navbot__item {
+  background: var(--navbot-primary);
+  color: var(--navbot-foreground);
+}
+
+.navbot--theme-dark .navbot__item--active,
+.navbot--theme-dark .navbot__item-wrapper--active .navbot__item,
+.navbot[data-navbot-theme="dark"] .navbot__item--active,
+.navbot[data-navbot-theme="dark"] .navbot__item-wrapper--active .navbot__item {
+  color: var(--navbot-background);
+}
+
+.navbot__item--disabled,
+.navbot__item-wrapper--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.navbot__item--external {
+  text-decoration: underline;
+}
+
+.navbot__loading,
+.navbot__empty,
+.navbot__error {
+  padding: var(--navbot-spacing);
+  font-size: 0.875rem;
+}
+
+.navbot__error {
+  color: var(--navbot-danger);
+}
+
+/* --- Neo-Brutalism shadcn-style components --- */
+
+.navbot-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+  text-decoration: none;
+}
+
+.navbot-button:focus-visible {
+  outline: 2px solid var(--navbot-focus);
+  outline-offset: 2px;
+}
+
+.navbot-button:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+
+.navbot-button:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--navbot-shadow-color);
+}
+
+.navbot-button:disabled,
+.navbot-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+}
+
+.navbot-button--loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.navbot-button--loading .navbot-button__spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: navbot-spin 0.8s linear infinite;
+}
+
+@keyframes navbot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navbot-button--pressed {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--navbot-shadow-color);
+}
+
+.navbot-button--size-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.navbot-button--size-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+.navbot-button--size-icon {
+  padding: 0.5rem;
+  min-width: 2.25rem;
+}
+
+.navbot-button--variant-primary,
+.navbot-button--primary {
+  background: var(--navbot-primary);
+  color: var(--navbot-foreground);
+}
+
+.navbot-button--variant-cta {
+  background: var(--navbot-cta);
+  color: var(--navbot-foreground);
+}
+
+.navbot-button--variant-secondary,
+.navbot-button--secondary {
+  background: var(--navbot-secondary);
+  color: var(--navbot-foreground);
+}
+
+.navbot-button--variant-danger,
+.navbot-button--variant-destructive,
+.navbot-button--danger {
+  background: var(--navbot-danger);
+  color: #fff;
+}
+
+.navbot-button--variant-outline {
+  background: transparent;
+  border-color: var(--navbot-border-color);
+}
+
+.navbot-button--variant-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.navbot-button--variant-default {
+  background: var(--navbot-background);
+  border-color: var(--navbot-border-color);
+}
+
+.navbot--theme-dark .navbot-button--variant-primary,
+.navbot[data-navbot-theme="dark"] .navbot-button--variant-primary,
+.navbot--theme-dark .navbot-button--primary,
+.navbot[data-navbot-theme="dark"] .navbot-button--primary,
+.navbot--theme-dark .navbot-button--variant-secondary,
+.navbot[data-navbot-theme="dark"] .navbot-button--variant-secondary,
+.navbot--theme-dark .navbot-button--secondary,
+.navbot[data-navbot-theme="dark"] .navbot-button--secondary,
+.navbot--theme-dark .navbot-button--variant-cta,
+.navbot[data-navbot-theme="dark"] .navbot-button--variant-cta,
+.navbot--theme-dark .navbot-badge--primary,
+.navbot[data-navbot-theme="dark"] .navbot-badge--primary,
+.navbot--theme-dark .navbot-badge--secondary,
+.navbot[data-navbot-theme="dark"] .navbot-badge--secondary {
+  color: var(--navbot-background);
+}
+
+.navbot-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+}
+
+.navbot-input:focus-visible {
+  outline: 2px solid var(--navbot-focus);
+  outline-offset: 2px;
+}
+
+.navbot-input--invalid {
+  border-color: var(--navbot-danger);
+}
+
+.navbot-label {
+  display: block;
+  font-weight: inherit;
+  font-size: 0.9rem;
+  margin-bottom: calc(var(--navbot-spacing) * 0.5);
+  color: var(--navbot-foreground);
+}
+
+.navbot-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  font-size: 0.85rem;
+  font-weight: inherit;
+}
+
+.navbot-badge--default {
+  background: var(--navbot-background);
+}
+.navbot-badge--primary {
+  background: var(--navbot-primary);
+}
+.navbot-badge--secondary {
+  background: var(--navbot-secondary);
+}
+.navbot-badge--success {
+  background: var(--navbot-success);
+}
+.navbot-badge--warning {
+  background: var(--navbot-warning);
+}
+.navbot-badge--danger {
+  background: var(--navbot-danger);
+  color: #fff;
+}
+.navbot-badge--outline {
+  background: transparent;
+}
+
+.navbot-separator {
+  margin: var(--navbot-spacing) 0;
+  border-top: var(--navbot-border-width) solid var(--navbot-foreground);
+}
+
+.navbot-separator--vertical {
+  display: inline-block;
+  width: 0;
+  border-left: var(--navbot-border-width) solid var(--navbot-foreground);
+  height: 1.25rem;
+  margin: 0 var(--navbot-spacing);
+}
+
+.navbot-alert {
+  padding: 0.75rem 1rem;
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+}
+
+.navbot-alert--title {
+  font-weight: inherit;
+  margin-bottom: 0.25rem;
+}
+
+.navbot-alert--body {
+  margin: 0;
+}
+
+.navbot-alert--success {
+  border-color: var(--navbot-success);
+  color: var(--navbot-success);
+}
+.navbot-alert--warning {
+  border-color: var(--navbot-warning);
+  color: var(--navbot-warning);
+}
+.navbot-alert--danger,
+.navbot-alert--error {
+  border-color: var(--navbot-danger);
+  color: var(--navbot-danger);
+}
+.navbot-alert--info {
+  border-color: var(--navbot-focus);
+  color: var(--navbot-focus);
+}
+
+.navbot-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--navbot-z-index) + 10);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.navbot-dialog {
+  width: min(40rem, 92vw);
+  max-height: 80vh;
+  overflow: auto;
+  padding: var(--navbot-spacing);
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-surface);
+  color: var(--navbot-foreground);
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+  outline: none;
+}
+
+.navbot-dialog__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: inherit;
+}
+
+.navbot-dialog__description {
+  margin: 0 0 1rem;
+  color: var(--navbot-foreground-muted);
+}
+
+/* Confirm dialog inherits .navbot-dialog; hook kept for stable overrides. */
+.navbot-confirm-dialog {
+  min-width: min(28rem, 92vw);
+}
+
+.navbot-confirm__error {
+  margin-bottom: 0.75rem;
+  color: var(--navbot-danger);
+}
+
+.navbot-confirm__actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.navbot-command {
+  margin-bottom: var(--navbot-spacing);
+}
+
+.navbot-result-list,
+.navbot-palette__list,
+.navbot__palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbot-result-group {
+  margin-bottom: var(--navbot-spacing);
+}
+
+.navbot-result-item,
+.navbot-palette__item,
+.navbot__palette-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--navbot-radius);
+  cursor: pointer;
+  border: var(--navbot-border-width) solid transparent;
+}
+
+.navbot-result-item--selected,
+.navbot-palette__item--selected,
+.navbot__palette-item--selected {
+  background: var(--navbot-primary);
+  color: var(--navbot-foreground);
+  border-color: var(--navbot-border-color);
+}
+
+.navbot-result-item__icon,
+.navbot-palette__item-icon,
+.navbot__palette-item-icon {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+}
+
+.navbot-result-item__meta,
+.navbot-palette__item-meta,
+.navbot__palette-item-meta {
+  color: var(--navbot-foreground-muted);
+  font-size: 0.875rem;
+}
+
+.navbot-scroll-area {
+  max-height: 30vh;
+  overflow-y: auto;
+  padding-right: var(--navbot-spacing);
+}
+
+.navbot-form-field {
+  margin-bottom: var(--navbot-spacing);
+}
+
+.navbot-form-field__label {
+  font-weight: inherit;
+  font-size: 0.9rem;
+  margin-bottom: calc(var(--navbot-spacing) * 0.5);
+  color: var(--navbot-foreground);
+}
+
+.navbot-form-field__control {
+  width: 100%;
+}
+
+.navbot-form-field__description {
+  margin: calc(var(--navbot-spacing) * 0.25) 0 0;
+  font-size: 0.875rem;
+  color: var(--navbot-foreground-muted);
+}
+
+.navbot-form-field__error {
+  margin: calc(var(--navbot-spacing) * 0.25) 0 0;
+  font-size: 0.875rem;
+  color: var(--navbot-danger);
+}
+
+.navbot-form-field__required {
+  color: var(--navbot-danger);
+}
+
+.navbot-form-field--invalid .navbot-form-field__label {
+  color: var(--navbot-danger);
+}
+
+.navbot-toast {
+  padding: 0.75rem 1rem;
+  border: var(--navbot-border-width) solid var(--navbot-foreground);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-background);
+  color: var(--navbot-foreground);
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+  font-size: 0.9rem;
+  font-weight: inherit;
+}
+
+.navbot-toast--success {
+  border-color: var(--navbot-success);
+  color: var(--navbot-success);
+}
+.navbot-toast--error {
+  border-color: var(--navbot-danger);
+  color: var(--navbot-danger);
+}
+.navbot-toast--warning {
+  border-color: var(--navbot-warning);
+  color: var(--navbot-warning);
+}
+.navbot-toast--info {
+  border-color: var(--navbot-focus);
+  color: var(--navbot-focus);
+}
+
+/* Batch 2 command palette (Neo-Brutalism override) */
+.navbot-palette__backdrop,
+.navbot__palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--navbot-z-index) + 20);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.navbot-palette,
+.navbot__palette {
+  width: min(40rem, 92vw);
+  max-height: 75vh;
+  overflow: auto;
+  padding: var(--navbot-spacing);
+  border: var(--navbot-border-width) solid var(--navbot-border-color);
+  border-radius: var(--navbot-radius);
+  background: var(--navbot-surface);
+  color: var(--navbot-foreground);
+  box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color);
+  outline: none;
+}
+
+.navbot-palette__header,
+.navbot__palette-header {
+  display: flex;
+  gap: var(--navbot-spacing);
+  align-items: center;
+  margin-bottom: var(--navbot-spacing);
+}
+
+.navbot-palette__input,
+.navbot__palette-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: var(--navbot-border-width) solid var(--navbot-foreground);
+  border-radius: var(--navbot-radius);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.navbot-palette__input:focus-visible,
+.navbot__palette-input:focus-visible,
+.navbot__trigger:focus-visible {
+  outline: 2px solid var(--navbot-focus);
+  outline-offset: 2px;
+}
+
+.navbot-palette__group-label,
+.navbot__palette-group-label {
+  padding: 0.5rem 0.5rem 0.25rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+.navbot-palette__item,
+.navbot__palette-item {
+  border: var(--navbot-border-width) solid transparent;
+  font-weight: inherit;
+}
+
+.navbot--theme-dark .navbot-palette__item--selected,
+.navbot--theme-dark .navbot__palette-item--selected,
+.navbot[data-navbot-theme="dark"] .navbot-palette__item--selected,
+.navbot[data-navbot-theme="dark"] .navbot__palette-item--selected {
+  color: var(--navbot-background);
+}
+
+.navbot-palette__item:focus-visible,
+.navbot__palette-item:focus-visible {
+  outline: 2px solid var(--navbot-focus);
+  outline-offset: 2px;
+}
+
+.navbot-palette__loading,
+.navbot__palette-loading,
+.navbot-palette__empty-query,
+.navbot__palette-empty-query,
+.navbot-palette__no-result,
+.navbot__palette-no-result,
+.navbot-palette__no-permission,
+.navbot__palette-no-permission,
+.navbot-palette__offline,
+.navbot__palette-offline,
+.navbot-palette__error,
+.navbot__palette-error {
+  padding: var(--navbot-spacing);
+  font-size: 0.875rem;
+}
+
+.navbot-palette__error,
+.navbot__palette-error {
+  color: var(--navbot-danger);
+}
+
+.navbot-palette__hint,
+.navbot__palette-hint {
+  padding: 0.25rem 0.5rem;
+  color: var(--navbot-foreground-muted);
+  font-size: 0.8rem;
+}
+
+/* Reduced motion: feedback tetap terlihat tanpa animasi/perpindahan. */
+@media (prefers-reduced-motion: reduce) {
+  .navbot,
+  .navbot *,
+  .navbot *::before,
+  .navbot *::after,
+  .navbot-button,
+  .navbot-button__spinner,
+  .navbot__trigger,
+  .navbot__item,
+  .navbot__group-toggle {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .navbot__trigger:active,
+  .navbot-button:not(:disabled):active,
+  .navbot-button--pressed,
+  .navbot__item:active,
+  .navbot__group-toggle:active {
+    transform: none !important;
+    box-shadow: var(--navbot-shadow-x) var(--navbot-shadow-y) 0 var(--navbot-shadow-color) !important;
+  }
+}
