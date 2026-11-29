@@ -17,6 +17,14 @@ Navbot adalah library navigasi untuk aplikasi dashboard React. Navbot membantu a
 npm install navbot
 ```
 
+Atau langsung dari GitHub:
+
+```bash
+npm install github:rey-devp/Navbot
+```
+
+Instalasi dari GitHub menjalankan lifecycle `prepare`, yaitu `npm run build`, sehingga `dist/navbot.js` (ESM) dan `dist/navbot.cjs` (CommonJS) dibangun otomatis saat package disiapkan dan tersedia di `node_modules/navbot`.
+
 React 18 atau 19 diperlukan sebagai peer dependency.
 
 ## Mulai cepat
